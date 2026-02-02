@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kisaan MadadGaar | کسان مددگار</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f1f5f1;
+}
+header{
+  background:#2e7d32;
+  color:#fff;
+  padding:15px;
+  text-align:center;
+}
+nav{
+  display:flex;
+  justify-content:space-around;
+  background:#388e3c;
+  color:white;
+  padding:10px;
+  flex-wrap:wrap;
+}
+nav button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:14px;
+}
+.section{
+  display:none;
+  padding:15px;
+}
+.active{
+  display:block;
+}
+.card{
+  background:white;
+  padding:15px;
+  margin-bottom:10px;
+  border-radius:6px;
+}
+input,select,button{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+}
+button{
+  background:#2e7d32;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+img{
+  width:100%;
+  border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Kisaan MadadGaar 🌾</h2>
+<p>Farmers ki Madad ke liye Smart App</p>
+</header>
+
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('crops')">Faslain</button>
+<button onclick="show('vegetables')">Sabziyan</button>
+<button onclick="show('livestock')">Livestock</button>
+<button onclick="show('poultry')">Poultry</button>
+<button onclick="show('weather')">Weather</button>
+<button onclick="show('expenses')">Expenses</button>
+<button onclick="show('settings')">Settings</button>
+</nav>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section active">
+<div class="card">
+<h3>خوش آمدید دوست 👋</h3>
+<p>یہ ایپ پاکستان اور بھارت کے کسانوں کے لیے بنائی گئی ہے۔</p>
+</div>
+</div>
+
+<!-- CROPS -->
+<div id="crops" class="section">
+<div class="card">
+<h3>گندم (Wheat)</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Wheat_close-up.JPG">
+<p>مدت: 120 دن</p>
+<p>پانی: ہر 10 دن بعد</p>
+<p>کھاد: یوریا 1 بوری فی ایکڑ</p>
+</div>
+
+<div class="card">
+<h3>چاول (Rice)</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Rice_Plants_%28IRRI%29.jpg">
+<p>پانی: کھڑا پانی ضروری</p>
+<p>کھاد: DAP + یوریا</p>
+</div>
+</div>
+
+<!-- VEGETABLES -->
+<div id="vegetables" class="section">
+<div class="card">
+<h3>ٹماٹر</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg">
+<p>مدت: 90 دن</p>
+<p>پانی: ہر 5 دن</p>
+</div>
+
+<div class="card">
+<h3>آلو</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg">
+<p>مدت: 100 دن</p>
+<p>کھاد: پوٹاش زیادہ</p>
+</div>
+</div>
+
+<!-- LIVESTOCK -->
+<div id="livestock" class="section">
+<div class="card">
+<h3>گائے – ساہیوال نسل</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Sahiwal_cow.jpg">
+<p>علاقہ: پاکستان، بھارت</p>
+<p>دودھ: 12–15 لیٹر روزانہ</p>
+<p>مقصد: دودھ</p>
+<p>خوراک: چارہ + بھوسہ</p>
+</div>
+
+<div class="card">
+<h3>بھینس – نیلی راوی</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Nili-Ravi_buffalo.jpg">
+<p>دودھ: 15–20 لیٹر</p>
+<p>موسمی احتیاط: گرمی میں سایہ ضروری</p>
+</div>
+</div>
+
+<!-- POULTRY -->
+<div id="poultry" class="section">
+<div class="card">
+<h3>دیسی مرغی</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Desi_chicken.jpg">
+<p>انڈے: 120–150 سالانہ</p>
+<p>خوراک: دانہ + قدرتی خوراک</p>
+</div>
+
+<div class="card">
+<h3>لیئر مرغی</h3>
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/White_Leghorn.jpg">
+<p>انڈے: 280–300 سالانہ</p>
+</div>
+</div>
+
+<!-- WEATHER -->
+<div id="weather" class="section">
+<div class="card">
+<h3>موسم کی تازہ صورتحال 🌦️</h3>
+<button onclick="getWeather()">Current Location Weather</button>
+<p id="weatherData">---</p>
+</div>
+</div>
+
+<!-- EXPENSES -->
+<div id="expenses" class="section">
+<div class="card">
+<h3>Expense Add کریں</h3>
+<input id="expDate" type="date">
+<input id="expPurpose" placeholder="Purpose">
+<input id="expAmount" type="number" placeholder="Amount">
+<button onclick="addExpense()">Add</button>
+<p id="expList"></p>
+</div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="section">
+<div class="card">
+<h3>Settings ⚙️</h3>
+<select>
+<option>Urdu</option>
+<option>Hindi</option>
+<option>English (UK)</option>
+<option>English (USA)</option>
+<option>Punjabi</option>
+<option>Sindhi</option>
+</select>
+<p>Farm Name edit, language change future update میں</p>
+</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// WEATHER
+function getWeather(){
+  if(!navigator.geolocation){
+    alert("Location supported nahi");
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(pos=>{
+    let lat=pos.coords.latitude;
+    let lon=pos.coords.longitude;
+    let key="YOUR_API_KEY";
+    fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${key}`)
+    .then(r=>r.json())
+    .then(d=>{
+      weatherData.innerHTML=
+      `Temperature: ${d.main.temp}°C<br>
+       Wind: ${d.wind.speed} m/s<br>
+       Clouds: ${d.clouds.all}%<br>
+       Weather: ${d.weather[0].description}`;
+    });
+  });
+}
+
+// EXPENSES
+let total=0;
+function addExpense(){
+  let a=parseInt(expAmount.value||0);
+  total+=a;
+  expList.innerHTML+=`${expDate.value} - ${expPurpose.value} - Rs ${a}<br>`;
+}
+</script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kisaan MadadGaar | کسان مددگار</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial;background:#eef5ee}
+header{background:#2e7d32;color:#fff;text-align:center;padding:15px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-around;background:#388e3c}
+nav button{background:none;border:none;color:#fff;padding:10px}
+.section{display:none;padding:15px}
+.active{display:block}
+.card{background:#fff;padding:15px;margin-bottom:10px;border-radius:6px}
+input,select,button{width:100%;padding:10px;margin-top:5px}
+button{background:#2e7d32;color:#fff;border:none}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Kisaan MadadGaar 🌾</h2>
+<p id="tagline">کسانوں کے لیے مکمل زرعی ایپ</p>
+</header>
+
+<!-- LOGIN -->
+<div id="login" class="section active">
+<div class="card">
+<h3>Login</h3>
+<input id="luser" placeholder="Email / Phone">
+<input id="lpass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p onclick="show('register')">Register</p>
+</div>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="section">
+<div class="card">
+<h3>Register</h3>
+<input id="farm" placeholder="Farm Name">
+<input id="ruser" placeholder="Email / Phone">
+<input id="rpass" type="password" placeholder="Password (6+)">
+<button onclick="register()">Register</button>
+</div>
+</div>
+
+<nav id="menu" style="display:none">
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('expenses')">Expenses</button>
+<button onclick="show('income')">Income</button>
+<button onclick="show('report')">Report</button>
+<button onclick="show('settings')">Settings</button>
+</nav>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section">
+<div class="card">
+<h3>خوش آمدید دوست 👋</h3>
+<p>Farm: <span id="farmShow"></span></p>
+</div>
+</div>
+
+<!-- EXPENSES -->
+<div id="expenses" class="section">
+<div class="card">
+<h3>Expenses</h3>
+<input id="edate" type="date">
+<input id="epurpose" placeholder="Purpose">
+<input id="eamount" type="number" placeholder="Amount">
+<button onclick="addExpense()">Add Expense</button>
+<p id="elist"></p>
+</div>
+</div>
+
+<!-- INCOME -->
+<div id="income" class="section">
+<div class="card">
+<h3>Income</h3>
+<input id="iamount" type="number" placeholder="Income Amount">
+<button onclick="addIncome()">Add Income</button>
+<p id="ilist"></p>
+</div>
+</div>
+
+<!-- REPORT -->
+<div id="report" class="section">
+<div class="card">
+<h3>Season Report 📊</h3>
+<p>Total Expense: <b id="te">0</b></p>
+<p>Total Income: <b id="ti">0</b></p>
+<p>Result: <b id="result"></b></p>
+</div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="section">
+<div class="card">
+<h3>Settings ⚙️</h3>
+<input id="newFarm" placeholder="Edit Farm Name">
+<button onclick="updateFarm()">Update Farm</button>
+
+<select onchange="changeLang(this.value)">
+<option value="ur">Urdu</option>
+<option value="hi">Hindi</option>
+<option value="en">English</option>
+<option value="pa">Punjabi</option>
+<option value="sd">Sindhi</option>
+</select>
+</div>
+</div>
+
+<script>
+let expense=0,income=0;
+
+// AUTH
+function register(){
+ if(rpass.value.length<6){alert("Password kam az kam 6 ho");return;}
+ localStorage.setItem("user",JSON.stringify({
+  u:ruser.value,p:rpass.value,f:farm.value
+ }));
+ alert("Registered");
+ show('login');
+}
+
+function login(){
+ let d=JSON.parse(localStorage.getItem("user"));
+ if(!d){alert("Register first");return;}
+ if(luser.value==d.u && lpass.value==d.p){
+   menu.style.display="flex";
+   farmShow.innerText=d.f;
+   show('dashboard');
+ }else alert("Wrong login");
+}
+
+// NAV
+function show(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+// EXPENSE
+function addExpense(){
+ let a=parseInt(eamount.value||0);
+ expense+=a;
+ elist.innerHTML+=`${edate.value} - ${epurpose.value} - Rs ${a}<br>`;
+ updateReport();
+}
+
+// INCOME
+function addIncome(){
+ let a=parseInt(iamount.value||0);
+ income+=a;
+ ilist.innerHTML+=`Income: Rs ${a}<br>`;
+ updateReport();
+}
+
+// REPORT
+function updateReport(){
+ te.innerText=expense;
+ ti.innerText=income;
+ result.innerText = income-expense>=0 ?
+  "Profit Rs "+(income-expense) :
+  "Loss Rs "+(expense-income);
+}
+
+// SETTINGS
+function updateFarm(){
+ let d=JSON.parse(localStorage.getItem("user"));
+ d.f=newFarm.value;
+ localStorage.setItem("user",JSON.stringify(d));
+ farmShow.innerText=d.f;
+}
+
+// LANGUAGE (basic demo)
+function changeLang(l){
+ if(l=="en") tagline.innerText="Smart App for Farmers";
+ if(l=="ur") tagline.innerText="کسانوں کے لیے مکمل زرعی ایپ";
+ if(l=="hi") tagline.innerText="किसानों के लिए स्मार्ट ऐप";
+ if(l=="pa") tagline.innerText="کساناں لئی مددگار ایپ";
+ if(l=="sd") tagline.innerText="هارين لاءِ سمارٽ ايپ";
+}
+</script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kisaan MadadGaar | کسان مددگار</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Firebase CDN -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<style>
+body{margin:0;font-family:Arial;background:#eef5ee}
+header{background:#2e7d32;color:#fff;text-align:center;padding:15px}
+nav{display:none;flex-wrap:wrap;justify-content:space-around;background:#388e3c}
+nav button{background:none;border:none;color:#fff;padding:10px}
+.section{display:none;padding:15px}
+.active{display:block}
+.card{background:#fff;padding:15px;margin-bottom:10px;border-radius:6px}
+input,button{width:100%;padding:10px;margin-top:5px}
+button{background:#2e7d32;color:#fff;border:none}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Kisaan MadadGaar 🌾</h2>
+<p id="tag">کسانوں کے لیے اسمارٹ زرعی ایپ</p>
+</header>
+
+<!-- LOGIN -->
+<div id="login" class="section active">
+<div class="card">
+<h3>Login</h3>
+<input id="lemail" placeholder="Email">
+<input id="lpass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p onclick="show('register')">Register</p>
+</div>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="section">
+<div class="card">
+<h3>Register</h3>
+<input id="farm" placeholder="Farm Name">
+<input id="remail" placeholder="Email">
+<input id="rpass" type="password" placeholder="Password (6+)">
+<button onclick="register()">Create Account</button>
+</div>
+</div>
+
+<nav id="menu">
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('expenses')">Expenses</button>
+<button onclick="show('income')">Income</button>
+<button onclick="show('report')">Report</button>
+<button onclick="show('settings')">Settings</button>
+</nav>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section">
+<div class="card">
+<h3>خوش آمدید دوست 👋</h3>
+<p>Farm: <b id="farmShow"></b></p>
+</div>
+</div>
+
+<!-- EXPENSES -->
+<div id="expenses" class="section">
+<div class="card">
+<h3>Expense Add کریں</h3>
+<input id="epurpose" placeholder="Purpose">
+<input id="eamount" type="number" placeholder="Amount">
+<button onclick="addExpense()">Add Expense</button>
+<p id="elist"></p>
+</div>
+</div>
+
+<!-- INCOME -->
+<div id="income" class="section">
+<div class="card">
+<h3>Income Add کریں</h3>
+<input id="iamount" type="number" placeholder="Income Amount">
+<button onclick="addIncome()">Add Income</button>
+<p id="ilist"></p>
+</div>
+</div>
+
+<!-- REPORT -->
+<div id="report" class="section">
+<div class="card">
+<h3>Season Report 📊</h3>
+<p>Total Expense: <b id="te">0</b></p>
+<p>Total Income: <b id="ti">0</b></p>
+<p>Result: <b id="res"></b></p>
+</div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="section">
+<div class="card">
+<h3>Profile Settings ⚙️</h3>
+<input id="newFarm" placeholder="Edit Farm Name">
+<button onclick="updateFarm()">Update</button>
+</div>
+</div>
+
+<script>
+// 🔥 FIREBASE CONFIG (PASTE YOUR KEYS)
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let uid="", expense=0, income=0;
+
+// NAV
+function show(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+// REGISTER
+function register(){
+ auth.createUserWithEmailAndPassword(remail.value,rpass.value)
+ .then(u=>{
+   uid=u.user.uid;
+   db.collection("users").doc(uid).set({farm:farm.value});
+   alert("Account Created");
+   show('login');
+ });
+}
+
+// LOGIN
+function login(){
+ auth.signInWithEmailAndPassword(lemail.value,lpass.value)
+ .then(u=>{
+   uid=u.user.uid;
+   menu.style.display="flex";
+   db.collection("users").doc(uid).get().then(d=>{
+     farmShow.innerText=d.data().farm;
+   });
+   show('dashboard');
+ });
+}
+
+// EXPENSE
+function addExpense(){
+ let a=parseInt(eamount.value||0);
+ expense+=a;
+ elist.innerHTML+=`${epurpose.value} - Rs ${a}<br>`;
+ updateReport();
+}
+
+// INCOME
+function addIncome(){
+ let a=parseInt(iamount.value||0);
+ income+=a;
+ ilist.innerHTML+=`Rs ${a}<br>`;
+ updateReport();
+}
+
+// REPORT
+function updateReport(){
+ te.innerText=expense;
+ ti.innerText=income;
+ res.innerText=(income-expense>=0)?
+ "Profit Rs "+(income-expense):
+ "Loss Rs "+(expense-income);
+}
+
+// FARM UPDATE
+function updateFarm(){
+ db.collection("users").doc(uid).update({farm:newFarm.value});
+ farmShow.innerText=newFarm.value;
+}
+</script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kisaan MadadGaar | کسان مددگار</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Firebase CDN -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<style>
+body{margin:0;font-family:Arial;background:#eef5ee}
+header{background:#2e7d32;color:#fff;text-align:center;padding:15px}
+nav{display:none;flex-wrap:wrap;justify-content:space-around;background:#388e3c}
+nav button{background:none;border:none;color:#fff;padding:10px}
+.section{display:none;padding:15px}
+.active{display:block}
+.card{background:#fff;padding:15px;margin-bottom:10px;border-radius:6px}
+input,button{width:100%;padding:10px;margin-top:5px}
+button{background:#2e7d32;color:#fff;border:none}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Kisaan MadadGaar 🌾</h2>
+<p id="tag">کسانوں کے لیے اسمارٹ زرعی ایپ</p>
+</header>
+
+<!-- LOGIN -->
+<div id="login" class="section active">
+<div class="card">
+<h3>Login</h3>
+<input id="lemail" placeholder="Email">
+<input id="lpass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p onclick="show('register')">Register</p>
+</div>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="section">
+<div class="card">
+<h3>Register</h3>
+<input id="farm" placeholder="Farm Name">
+<input id="remail" placeholder="Email">
+<input id="rpass" type="password" placeholder="Password (6+)">
+<button onclick="register()">Create Account</button>
+</div>
+</div>
+
+<nav id="menu">
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('expenses')">Expenses</button>
+<button onclick="show('income')">Income</button>
+<button onclick="show('report')">Report</button>
+<button onclick="show('settings')">Settings</button>
+</nav>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section">
+<div class="card">
+<h3>خوش آمدید دوست 👋</h3>
+<p>Farm: <b id="farmShow"></b></p>
+</div>
+</div>
+
+<!-- EXPENSES -->
+<div id="expenses" class="section">
+<div class="card">
+<h3>Expense Add کریں</h3>
+<input id="epurpose" placeholder="Purpose">
+<input id="eamount" type="number" placeholder="Amount">
+<button onclick="addExpense()">Add Expense</button>
+<p id="elist"></p>
+</div>
+</div>
+
+<!-- INCOME -->
+<div id="income" class="section">
+<div class="card">
+<h3>Income Add کریں</h3>
+<input id="iamount" type="number" placeholder="Income Amount">
+<button onclick="addIncome()">Add Income</button>
+<p id="ilist"></p>
+</div>
+</div>
+
+<!-- REPORT -->
+<div id="report" class="section">
+<div class="card">
+<h3>Season Report 📊</h3>
+<p>Total Expense: <b id="te">0</b></p>
+<p>Total Income: <b id="ti">0</b></p>
+<p>Result: <b id="res"></b></p>
+</div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="section">
+<div class="card">
+<h3>Profile Settings ⚙️</h3>
+<input id="newFarm" placeholder="Edit Farm Name">
+<button onclick="updateFarm()">Update</button>
+</div>
+</div>
+
+<script>
+// 🔥 FIREBASE CONFIG (PASTE YOUR KEYS)
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let uid="", expense=0, income=0;
+
+// NAV
+function show(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+// REGISTER
+function register(){
+ auth.createUserWithEmailAndPassword(remail.value,rpass.value)
+ .then(u=>{
+   uid=u.user.uid;
+   db.collection("users").doc(uid).set({farm:farm.value});
+   alert("Account Created");
+   show('login');
+ });
+}
+
+// LOGIN
+function login(){
+ auth.signInWithEmailAndPassword(lemail.value,lpass.value)
+ .then(u=>{
+   uid=u.user.uid;
+   menu.style.display="flex";
+   db.collection("users").doc(uid).get().then(d=>{
+     farmShow.innerText=d.data().farm;
+   });
+   show('dashboard');
+ });
+}
+
+// EXPENSE
+function addExpense(){
+ let a=parseInt(eamount.value||0);
+ expense+=a;
+ elist.innerHTML+=`${epurpose.value} - Rs ${a}<br>`;
+ updateReport();
+}
+
+// INCOME
+function addIncome(){
+ let a=parseInt(iamount.value||0);
+ income+=a;
+ ilist.innerHTML+=`Rs ${a}<br>`;
+ updateReport();
+}
+
+// REPORT
+function updateReport(){
+ te.innerText=expense;
+ ti.innerText=income;
+ res.innerText=(income-expense>=0)?
+ "Profit Rs "+(income-expense):
+ "Loss Rs "+(expense-income);
+}
+
+// FARM UPDATE
+function updateFarm(){
+ db.collection("users").doc(uid).update({farm:newFarm.value});
+ farmShow.innerText=newFarm.value;
+}
+</script>
+
+</body>
+</html>
